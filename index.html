@@ -219,82 +219,77 @@
       <svg class="paw" style="left:41%; top:66%; animation-delay:4s;"  aria-hidden="true"><use href="#i-paw"/></svg>
 
       <div class="relative max-w-6xl mx-auto px-4 py-14 sm:px-5 sm:py-20 md:py-28 grid md:grid-cols-2 gap-8 md:gap-12 items-center">
+                <!-- VIDEO LINKS -->
+        <div class="flex justify-center md:justify-start rise d3">
+          <div class="relative w-full max-w-[280px] sm:max-w-[320px] md:max-w-[360px] overflow-hidden rounded-3xl shadow-2xl">
+            <video
+              autoplay
+              muted
+              loop
+              playsinline
+              preload="metadata"
+              class="block w-full aspect-[9/16] object-cover"
+            >
+              <source src="informatietiktok.mp4" type="video/mp4">
+              Je browser ondersteunt deze video niet.
+            </video>
+
+            <div class="absolute inset-0 bg-gradient-to-t from-forest-dark/50 via-transparent to-transparent pointer-events-none"></div>
+
+            <div class="absolute bottom-4 left-4 right-4 text-sand pointer-events-none">
+              <p class="text-ochre font-bold uppercase tracking-widest text-xs">
+                Social DogTrail
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- TEKST RECHTS -->
         <div>
           <span class="rise d1 inline-flex items-center gap-2 rounded-full bg-ochre/20 border border-ochre/50 text-ochre px-4 py-1.5 text-sm font-semibold">
             <span class="h-2 w-2 rounded-full bg-ochre animate-pulse"></span>
             Eerste editie: 21 Februari 2027 • Gent
           </span>
+
           <h1 class="rise d2 mt-5 sm:mt-6 text-3xl sm:text-5xl lg:text-6xl font-extrabold leading-tight tracking-tight">
-            Samen het bos in.<br><span class="text-ochre">Op vier poten en twee benen.</span>
+            Samen het bos in.<br>
+            <span class="text-ochre">Op vier poten en twee benen.</span>
           </h1>
-          <p class="rise d3 mt-6 text-lg text-sand/85 max-w-xl">
+
+          <p class="rise d3 mt-6 text-base sm:text-lg text-sand/85 max-w-xl">
             Social DogTrail is de niet-competitieve trailrun in en rond Gent voor honden en hun baasjes. Geen klok, geen podium, wel modder, frisse lucht en kwispelende staarten.
           </p>
 
-          <!-- Inschrijfformulier (hero) -->
+          <!-- INSCHRIJFFORMULIER -->
           <div class="rise d4">
             <form class="signup mt-8 flex flex-col sm:flex-row gap-3 max-w-xl" novalidate>
               <label for="email-hero" class="sr-only">E-mailadres</label>
-              <input id="email-hero" type="email" required placeholder="jouw@emailadres.be"
-                class="flex-1 rounded-full px-6 py-4 text-forest-dark placeholder-forest/50 focus:outline-none focus:ring-4 focus:ring-ochre/60 transition">
-              <button type="submit" class="btn-shine rounded-full bg-ochre hover:bg-ochre-dark text-forest-dark font-extrabold px-8 py-4 transition shadow-lg hover:-translate-y-0.5">
+
+              <input
+                id="email-hero"
+                type="email"
+                required
+                placeholder="jouw@emailadres.be"
+                class="flex-1 rounded-full px-6 py-4 text-forest-dark placeholder-forest/50 focus:outline-none focus:ring-4 focus:ring-ochre/60 transition"
+              >
+
+              <button
+                type="submit"
+                class="btn-shine rounded-full bg-ochre hover:bg-ochre-dark text-forest-dark font-extrabold px-8 py-4 transition shadow-lg hover:-translate-y-0.5"
+              >
                 Verwittig mij
               </button>
             </form>
+
             <p class="form-msg mt-3 text-sm min-h-[1.25rem]" aria-live="polite"></p>
-            <p class="text-xs text-sand/60">Geen spam. Enkel een mail zodra de inschrijvingen openen.</p>
-          </div>
-        </div>
-        <!-- Logo met pulserende ringen -->
-        <div class="flex justify-center rise d3">
-          <div class="relative">
-            <span class="ring absolute inset-0 rounded-full border-2 border-ochre"></span>
-            <span class="ring r2 absolute inset-0 rounded-full border-2 border-ochre"></span>
-            <div class="absolute -inset-4 rounded-full bg-ochre/20 blur-2xl"></div>
-            <img src="logo.png" alt="Social DogTrail: een hond en baasje op een bospad"
-         class="float relative h-64 w-64 sm:h-96 sm:w-96 rounded-full object-cover border-8 border-sand shadow-2xl">
+
+            <p class="text-xs text-sand/60">
+              Geen spam. Enkel een mail zodra de inschrijvingen openen.
+            </p>
           </div>
         </div>
       </div>
     </section>
-
-    <!-- SFEERVIDEO -->
-    <section class="bg-sand px-4 py-8 md:py-12">
-      <div class="max-w-6xl mx-auto flex justify-center">
-        <div class="relative w-full max-w-[420px] overflow-hidden rounded-3xl shadow-2xl">
-
-          <video
-            autoplay
-            muted
-            loop
-            playsinline
-            preload="metadata"
-            class="block w-full aspect-[9/16] max-h-[75svh] object-cover"
-          >
-            <source src="informatietiktok.mp4" type="video/mp4">
-            Je browser ondersteunt deze video niet.
-          </video>
-
-          <div class="absolute inset-0 bg-gradient-to-t from-forest-dark/60 via-transparent to-transparent pointer-events-none"></div>
-
-          <div class="absolute bottom-5 left-5 right-5 text-sand pointer-events-none">
-            <p class="text-ochre font-bold uppercase tracking-widest text-xs sm:text-sm">
-              Social DogTrail
-            </p>
-
-            <h2 class="mt-2 text-2xl sm:text-3xl font-extrabold">
-              Samen het bos in.
-            </h2>
-
-            <p class="mt-2 text-sm sm:text-base">
-              Op vier poten en twee benen.
-            </p>
-          </div>
-
-        </div>
-      </div>
-    </section>
-
 <!-- ONS VERHAAL -->
 <section id="verhaal" class="max-w-6xl mx-auto px-5 py-20 grid md:grid-cols-2 gap-12 items-center">
   <!-- TEKST LINKS -->
