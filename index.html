@@ -153,27 +153,54 @@
     </defs>
   </svg>
 
-  <!-- NAVIGATIE -->
-  <header class="sticky top-0 z-50 bg-sand/90 backdrop-blur border-b border-sand-dark">
-    <nav class="max-w-6xl mx-auto flex items-center justify-between px-5 py-3">
-      <a href="#top" class="flex items-center gap-3 group">
-        <img src="logo.png" alt="Logo Social DogTrail" class="h-12 w-12 rounded-full object-cover transition-transform duration-500 group-hover:rotate-[360deg]">
-        <span class="font-extrabold text-lg tracking-tight">Social DogTrail</span>
+ <!-- NAVIGATIE -->
+<header class="sticky top-0 z-50 bg-sand/90 backdrop-blur border-b border-sand-dark">
+  <nav class="max-w-6xl mx-auto px-4 py-3">
+
+    <!-- BOVENSTE RIJ -->
+    <div class="flex items-center justify-between gap-3">
+
+      <!-- LOGO + NAAM -->
+      <a href="#top" class="flex items-center gap-2 group shrink-0">
+        <img src="logo.png" alt="Logo Social DogTrail"
+          class="h-10 w-10 sm:h-12 sm:w-12 rounded-full object-cover">
+
+        <span class="font-extrabold text-base sm:text-lg tracking-tight">
+          Social DogTrail
+        </span>
       </a>
-      <ul class="hidden md:flex items-center gap-8 text-sm font-semibold">
+
+      <!-- CTA + UNIZO -->
+      <div class="flex items-center gap-2 sm:gap-4">
+        <a href="#inschrijven"
+          class="btn-shine rounded-full bg-ochre hover:bg-ochre-dark text-forest-dark font-bold text-xs sm:text-sm px-3 sm:px-5 py-2 sm:py-2.5 transition whitespace-nowrap">
+          Hou me op de hoogte
+        </a>
+
+        <img src="unizo.png" alt="UNIZO logo"
+          class="hidden sm:block h-8 w-auto object-contain">
+      </div>
+
+    </div>
+
+    <!-- NAVIGATIE OP SMARTPHONE -->
+    <div class="md:hidden mt-3 overflow-x-auto">
+      <ul class="flex items-center gap-5 text-xs font-semibold whitespace-nowrap pb-1">
         <li><a href="#verhaal" class="hover:text-earth transition">Ons verhaal</a></li>
         <li><a href="#evenement" class="hover:text-earth transition">Het evenement</a></li>
         <li><a href="#partners" class="hover:text-earth transition">Partners</a></li>
         <li><a href="#contact" class="hover:text-earth transition">Contact</a></li>
       </ul>
-<div class="flex items-center gap-4">
-  <a href="#inschrijven" class="btn-shine rounded-full bg-ochre hover:bg-ochre-dark text-forest-dark font-bold text-sm px-5 py-2.5 transition">
-    Hou me op de hoogte
-  </a>
- <img src="unizo.png" alt="UNIZO logo" class="h-8 w-auto object-contain">
-</div>
-  </header>
-
+    </div>
+    <!-- NAVIGATIE OP DESKTOP -->
+    <ul class="hidden md:flex items-center justify-center gap-8 text-sm font-semibold mt-3">
+      <li><a href="#verhaal" class="hover:text-earth transition">Ons verhaal</a></li>
+      <li><a href="#evenement" class="hover:text-earth transition">Het evenement</a></li>
+      <li><a href="#partners" class="hover:text-earth transition">Partners</a></li>
+      <li><a href="#contact" class="hover:text-earth transition">Contact</a></li>
+    </ul>
+  </nav>
+</header>
   <main id="top">
 
     <!-- HERO -->
@@ -218,7 +245,6 @@
             <p class="text-xs text-sand/60">Geen spam. Enkel een mail zodra de inschrijvingen openen.</p>
           </div>
         </div>
-
         <!-- Logo met pulserende ringen -->
         <div class="flex justify-center rise d3">
           <div class="relative">
@@ -232,59 +258,45 @@
       </div>
     </section>
 
-       <nav class="max-w-6xl mx-auto px-4 py-3">
+    <!-- SFEERVIDEO -->
+    <section class="bg-sand px-4 py-8 md:py-12">
+      <div class="max-w-6xl mx-auto flex justify-center">
+        <div class="relative w-full max-w-[420px] overflow-hidden rounded-3xl shadow-2xl">
 
-      <!-- BOVENSTE RIJ -->
-      <div class="flex items-center justify-between gap-3">
+          <video
+            autoplay
+            muted
+            loop
+            playsinline
+            preload="metadata"
+            class="block w-full aspect-[9/16] max-h-[75svh] object-cover"
+          >
+            <source src="informatietiktok.mp4" type="video/mp4">
+            Je browser ondersteunt deze video niet.
+          </video>
 
-        <!-- LOGO + NAAM -->
-        <a href="#top" class="flex items-center gap-2 group shrink-0">
-          <img src="logo.png" alt="Logo Social DogTrail"
-            class="h-10 w-10 sm:h-12 sm:w-12 rounded-full object-cover">
+          <div class="absolute inset-0 bg-gradient-to-t from-forest-dark/60 via-transparent to-transparent pointer-events-none"></div>
 
-          <span class="font-extrabold text-base sm:text-lg tracking-tight">
-            Social DogTrail
-          </span>
-        </a>
+          <div class="absolute bottom-5 left-5 right-5 text-sand pointer-events-none">
+            <p class="text-ochre font-bold uppercase tracking-widest text-xs sm:text-sm">
+              Social DogTrail
+            </p>
 
-        <!-- CTA + UNIZO -->
-        <div class="flex items-center gap-2 sm:gap-4">
-          <a href="#inschrijven"
-            class="btn-shine rounded-full bg-ochre hover:bg-ochre-dark text-forest-dark font-bold text-xs sm:text-sm px-3 sm:px-5 py-2 sm:py-2.5 transition whitespace-nowrap">
-            Hou me op de hoogte
-          </a>
+            <h2 class="mt-2 text-2xl sm:text-3xl font-extrabold">
+              Samen het bos in.
+            </h2>
 
-          <img src="unizo.png" alt="UNIZO logo"
-            class="hidden sm:block h-8 w-auto object-contain">
+            <p class="mt-2 text-sm sm:text-base">
+              Op vier poten en twee benen.
+            </p>
+          </div>
+
         </div>
-
       </div>
+    </section>
 
-      <!-- NAVIGATIE OP SMARTPHONE -->
-      <div class="md:hidden mt-3 overflow-x-auto">
-        <ul class="flex items-center gap-5 text-xs font-semibold whitespace-nowrap pb-1">
-          <li><a href="#verhaal" class="hover:text-earth transition">Ons verhaal</a></li>
-          <li><a href="#evenement" class="hover:text-earth transition">Het evenement</a></li>
-          <li><a href="#partners" class="hover:text-earth transition">Partners</a></li>
-          <li><a href="#contact" class="hover:text-earth transition">Contact</a></li>
-        </ul>
-      </div>
-
-      <!-- NAVIGATIE OP DESKTOP -->
-      <ul class="hidden md:flex items-center justify-center gap-8 text-sm font-semibold mt-3">
-        <li><a href="#verhaal" class="hover:text-earth transition">Ons verhaal</a></li>
-        <li><a href="#evenement" class="hover:text-earth transition">Het evenement</a></li>
-        <li><a href="#partners" class="hover:text-earth transition">Partners</a></li>
-        <li><a href="#contact" class="hover:text-earth transition">Contact</a></li>
-      </ul>
-
-    </nav>
-  </header>
-
-   
 <!-- ONS VERHAAL -->
 <section id="verhaal" class="max-w-6xl mx-auto px-5 py-20 grid md:grid-cols-2 gap-12 items-center">
-
   <!-- TEKST LINKS -->
   <div class="reveal from-left">
     <p class="text-earth font-bold uppercase tracking-widest text-sm">
