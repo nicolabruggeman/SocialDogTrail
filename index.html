@@ -236,8 +236,82 @@
     </div>
 
   </nav>
+
 </header>
-  <main id="top">
+
+<!-- TICKET ANNOUNCEMENT -->
+<section class="relative overflow-hidden bg-forest-dark text-sand">
+  <div class="absolute inset-0 opacity-20 pointer-events-none"
+       style="background: radial-gradient(circle at 20% 50%, #E8A33D, transparent 40%), radial-gradient(circle at 85% 50%, #4A7A62, transparent 45%);">
+  </div>
+
+  <div class="relative max-w-6xl mx-auto px-5 py-12 md:py-16 text-center">
+
+    <span class="inline-flex items-center gap-2 rounded-full border border-ochre/50 bg-ochre/10 px-4 py-2 text-ochre text-xs sm:text-sm font-extrabold uppercase tracking-widest">
+      <span class="h-2 w-2 rounded-full bg-ochre animate-pulse"></span>
+      Big announcement
+    </span>
+
+    <h2 class="mt-5 text-3xl sm:text-5xl md:text-6xl font-extrabold tracking-tight">
+      TICKETS <span class="text-ochre">TE KOOP!</span>
+    </h2>
+
+    <p class="mt-4 text-sand/80 text-base sm:text-lg">
+      De eerste editie van Social DogTrail komt eraan.
+      Wees er snel bij en verzeker jouw plekje!
+    </p>
+
+    <p class="mt-8 text-ochre font-extrabold uppercase tracking-widest text-sm">
+      De ticketverkoop start over
+    </p>
+
+    <!-- COUNTDOWN -->
+    <div id="ticket-countdown"
+         class="mt-5 flex justify-center gap-2 sm:gap-5">
+
+      <div class="bg-sand/10 border border-sand/15 rounded-2xl p-3 sm:p-5 min-w-0 w-20 sm:w-28">
+        <span id="ticket-days" class="block text-3xl sm:text-5xl font-extrabold text-ochre tabular-nums">00</span>
+        <span class="text-xs sm:text-sm text-sand/70">Dagen</span>
+      </div>
+
+      <div class="bg-sand/10 border border-sand/15 rounded-2xl p-3 sm:p-5 min-w-0 w-20 sm:w-28">
+        <span id="ticket-hours" class="block text-3xl sm:text-5xl font-extrabold text-ochre tabular-nums">00</span>
+        <span class="text-xs sm:text-sm text-sand/70">Uren</span>
+      </div>
+
+      <div class="bg-sand/10 border border-sand/15 rounded-2xl p-3 sm:p-5 min-w-0 w-20 sm:w-28">
+        <span id="ticket-minutes" class="block text-3xl sm:text-5xl font-extrabold text-ochre tabular-nums">00</span>
+        <span class="text-xs sm:text-sm text-sand/70">Minuten</span>
+      </div>
+
+      <div class="bg-sand/10 border border-sand/15 rounded-2xl p-3 sm:p-5 min-w-0 w-20 sm:w-28">
+        <span id="ticket-seconds" class="block text-3xl sm:text-5xl font-extrabold text-ochre tabular-nums">00</span>
+        <span class="text-xs sm:text-sm text-sand/70">Seconden</span>
+      </div>
+
+    </div>
+
+    <p class="mt-5 text-sm text-sand/60 font-semibold">
+      26 DECEMBER 2026 • 15:00 UUR
+    </p>
+
+    <a href="https://shop.weeztix.com/6ca03e21-fa0d-11f1-8e27-d65b0659bc31"
+       target="_blank"
+       rel="noopener noreferrer"
+       class="btn-shine inline-flex items-center justify-center gap-3 mt-8 rounded-full bg-ochre hover:bg-ochre-dark text-forest-dark font-extrabold text-base sm:text-lg px-10 py-4 transition shadow-xl hover:-translate-y-1">
+
+      Tickets te koop
+      <svg class="h-5 w-5" fill="none" stroke="currentColor"
+           stroke-width="2" viewBox="0 0 24 24">
+        <path d="M5 12h14M13 6l6 6-6 6"/>
+      </svg>
+    </a>
+
+  </div>
+</section>
+
+<main id="top">
+
 
     <!-- HERO -->
     <section class="topo relative overflow-hidden bg-forest text-sand">
@@ -700,6 +774,43 @@
         }
       });
     });
+    
+/* COUNTDOWN TICKETVERKOOP SOCIAL DOGTRAIL */
+
+const ticketTarget = new Date('2026-12-26T15:00:00+01:00').getTime();
+
+function updateTicketCountdown() {
+  const now = new Date().getTime();
+  const distance = ticketTarget - now;
+
+  if (distance <= 0) {
+    document.getElementById('ticket-days').textContent = '00';
+    document.getElementById('ticket-hours').textContent = '00';
+    document.getElementById('ticket-minutes').textContent = '00';
+    document.getElementById('ticket-seconds').textContent = '00';
+
+    const label = document.querySelector('#ticket-countdown')
+      .previousElementSibling;
+
+    label.textContent = 'DE TICKETVERKOOP IS GEOPEND!';
+
+    return;
+  }
+
+  const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+  const hours = Math.floor((distance / (1000 * 60 * 60)) % 24);
+  const minutes = Math.floor((distance / (1000 * 60)) % 60);
+  const seconds = Math.floor((distance / 1000) % 60);
+
+  document.getElementById('ticket-days').textContent = String(days).padStart(2, '0');
+  document.getElementById('ticket-hours').textContent = String(hours).padStart(2, '0');
+  document.getElementById('ticket-minutes').textContent = String(minutes).padStart(2, '0');
+  document.getElementById('ticket-seconds').textContent = String(seconds).padStart(2, '0');
+}
+
+updateTicketCountdown();
+setInterval(updateTicketCountdown, 1000);
+
   </script>
 </body>
 </html>
