@@ -1,9 +1,10 @@
+
 <!DOCTYPE html>
 <html lang="nl">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Social DogTrail Gent | Sportieve trailrun met je hond</title>
+  <title>Social DogTrail Gent | Sportieve trailrun met je hond</title>
   <meta name="description" content="Ontdek Social DogTrail in Gent: een sociale, niet-competitieve trailrun en hondenwandeling voor jou en je hond. Eerste editie op 21 februari 2027.">
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://socialdogtrail.be/">
@@ -14,12 +15,13 @@
   <meta property="og:image" content="https://socialdogtrail.be/logo.png">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" type="image/png" href="logo.png">
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
-    /* Pas hier de kleuren van de huisstijl aan */
     tailwind.config = {
       theme: {
         extend: {
@@ -34,659 +36,546 @@
       }
     }
   </script>
+
   <style>
     html { scroll-behavior: smooth; }
 
-    /* Zachte gloed op de achtergrond van de hero */
     .topo {
-      background-image: radial-gradient(circle at 20% 20%, rgba(232,163,61,.18), transparent 40%),
-                        radial-gradient(circle at 85% 80%, rgba(168,100,60,.22), transparent 45%);
+      background-image:
+        radial-gradient(circle at 20% 20%, rgba(232,163,61,.18), transparent 40%),
+        radial-gradient(circle at 85% 80%, rgba(168,100,60,.22), transparent 45%);
     }
 
-    /* Scroll-animaties */
-    .reveal { opacity: 0; transform: translateY(32px); transition: opacity .8s ease, transform .8s ease; }
+    .reveal {
+      opacity: 0;
+      transform: translateY(32px);
+      transition: opacity .8s ease, transform .8s ease;
+    }
     .reveal.from-left { transform: translateX(-40px); }
     .reveal.from-right { transform: translateX(40px); }
     .reveal.visible { opacity: 1; transform: none; }
 
-    /* Hero-animaties bij het laden */
-    @keyframes rise { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: none; } }
+    @keyframes rise {
+      from { opacity: 0; transform: translateY(24px); }
+      to { opacity: 1; transform: none; }
+    }
     .rise { opacity: 0; animation: rise .9s ease forwards; }
-    .d1 { animation-delay: .1s; } .d2 { animation-delay: .25s; } .d3 { animation-delay: .4s; } .d4 { animation-delay: .55s; }
+    .d1 { animation-delay: .1s; }
+    .d2 { animation-delay: .25s; }
+    .d3 { animation-delay: .4s; }
+    .d4 { animation-delay: .55s; }
 
-    /* Zwevend logo */
-    @keyframes float { 0%,100% { transform: translateY(0) rotate(-1deg); } 50% { transform: translateY(-14px) rotate(1deg); } }
+    @keyframes float {
+      0%,100% { transform: translateY(0) rotate(-1deg); }
+      50% { transform: translateY(-14px) rotate(1deg); }
+    }
     .float { animation: float 6s ease-in-out infinite; }
 
-    /* Pulserende ring rond het logo */
-    @keyframes ring { 0% { transform: scale(.9); opacity: .7; } 100% { transform: scale(1.35); opacity: 0; } }
+    @keyframes ring {
+      0% { transform: scale(.9); opacity: .7; }
+      100% { transform: scale(1.35); opacity: 0; }
+    }
     .ring { animation: ring 3.2s ease-out infinite; }
     .ring.r2 { animation-delay: 1.6s; }
 
-    /* Pootafdrukken die over de hero lopen */
     @keyframes pawwalk {
       0% { opacity: 0; transform: translateY(8px) scale(.8); }
       15% { opacity: .35; transform: translateY(0) scale(1); }
       60% { opacity: .35; }
       100% { opacity: 0; transform: translateY(0) scale(1); }
     }
-    .paw { position: absolute; width: 28px; height: 28px; color: #E8A33D; opacity: 0; animation: pawwalk 7s ease-in-out infinite; }
+    .paw {
+      position: absolute;
+      width: 28px;
+      height: 28px;
+      color: #E8A33D;
+      opacity: 0;
+      animation: pawwalk 7s ease-in-out infinite;
+    }
 
-    /* Pad dat zichzelf tekent */
-    .trail-path { stroke-dasharray: 1400; stroke-dashoffset: 1400; animation: draw 6s ease-out .5s forwards; }
+    .trail-path {
+      stroke-dasharray: 1400;
+      stroke-dashoffset: 1400;
+      animation: draw 6s ease-out .5s forwards;
+    }
     @keyframes draw { to { stroke-dashoffset: 0; } }
 
-    /* Badge-stip en knoppen */
-    @keyframes wag { 0%,100% { transform: rotate(0); } 25% { transform: rotate(8deg); } 75% { transform: rotate(-8deg); } }
-    .btn-shine { position: relative; overflow: hidden; }
+    @keyframes wag {
+      0%,100% { transform: rotate(0); }
+      25% { transform: rotate(8deg); }
+      75% { transform: rotate(-8deg); }
+    }
+
+    .btn-shine {
+      position: relative;
+      overflow: hidden;
+    }
     .btn-shine::after {
-      content: ""; position: absolute; top: 0; left: -75%; width: 50%; height: 100%;
+      content: "";
+      position: absolute;
+      top: 0;
+      left: -75%;
+      width: 50%;
+      height: 100%;
       background: linear-gradient(120deg, transparent, rgba(255,255,255,.45), transparent);
-      transform: skewX(-20deg); transition: left .7s ease;
+      transform: skewX(-20deg);
+      transition: left .7s ease;
     }
     .btn-shine:hover::after { left: 130%; }
 
-    .card-lift { transition: transform .35s ease, box-shadow .35s ease, border-color .35s ease; }
-    .card-lift:hover { transform: translateY(-8px); box-shadow: 0 18px 35px -12px rgba(0,0,0,.35); }
+    .card-lift {
+      transition: transform .35s ease, box-shadow .35s ease, border-color .35s ease;
+    }
+    .card-lift:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 18px 35px -12px rgba(0,0,0,.35);
+    }
     .icon-wag:hover svg { animation: wag .6s ease; }
 
-    /* Oneindig bewegende band */
-    @keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
-    .marquee { display: flex; width: max-content; animation: marquee 28s linear infinite; }
+    @keyframes marquee {
+      from { transform: translateX(0); }
+      to { transform: translateX(-50%); }
+    }
+    .marquee {
+      display: flex;
+      width: max-content;
+      animation: marquee 28s linear infinite;
+    }
 
-    /* Toegankelijkheid: geen beweging als de gebruiker dat uitzet */
     @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after { animation: none !important; transition: none !important; }
+      *, *::before, *::after {
+        animation: none !important;
+        transition: none !important;
+      }
       .reveal, .rise { opacity: 1; transform: none; }
       .trail-path { stroke-dashoffset: 0; }
     }
- 
-/* Achtergrond van Het evenement */
-.event-background {
-  background-image:
-    linear-gradient(rgba(31,63,48,0.84), rgba(31,63,48,0.84)),
-    url('DDOJ9653%5B1%5D.JPG');
-  background-size: cover;
-  background-position: center;
-  background-repeat: no-repeat;
-}
 
-/* Verticale achtergrond op gsm */
-@media (max-width: 767px) {
-  .event-background {
-    background-image:
-      linear-gradient(rgba(31,63,48,0.84), rgba(31,63,48,0.84)),
-      url('WhatsApp%20Image%202026-11-13%20at%2019.35.01.jpeg');
-    background-size: cover;
-    background-position: center;
-  }
-}
+    .event-background {
+      background-image:
+        linear-gradient(rgba(31,63,48,0.84), rgba(31,63,48,0.84)),
+        url('DDOJ9653%5B1%5D.JPG');
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+    }
+
+    @media (max-width: 767px) {
+      .event-background {
+        background-image:
+          linear-gradient(rgba(31,63,48,0.84), rgba(31,63,48,0.84)),
+          url('WhatsApp%20Image%202026-11-13%20at%2019.35.01.jpeg');
+        background-size: cover;
+        background-position: center;
+      }
+    }
   </style>
 </head>
+
 <body class="font-sans bg-sand text-forest-dark antialiased">
 
-  <!-- Herbruikbare pictogrammen (lijnstijl, passend bij het logo) -->
+  <!-- HERBRUIKBARE PICTOGRAMMEN -->
   <svg width="0" height="0" class="absolute" aria-hidden="true">
     <defs>
       <symbol id="i-paw" viewBox="0 0 24 24" fill="currentColor">
-        <ellipse cx="5.5" cy="11" rx="2.2" ry="2.8"/><ellipse cx="9.8" cy="6.2" rx="2.2" ry="2.9"/>
-        <ellipse cx="14.2" cy="6.2" rx="2.2" ry="2.9"/><ellipse cx="18.5" cy="11" rx="2.2" ry="2.8"/>
+        <ellipse cx="5.5" cy="11" rx="2.2" ry="2.8"/>
+        <ellipse cx="9.8" cy="6.2" rx="2.2" ry="2.9"/>
+        <ellipse cx="14.2" cy="6.2" rx="2.2" ry="2.9"/>
+        <ellipse cx="18.5" cy="11" rx="2.2" ry="2.8"/>
         <path d="M12 12.2c-3 0-5.6 3.1-5.6 5.5 0 1.8 1.5 2.6 3 2.4 1-.1 1.6-.5 2.6-.5s1.6.4 2.6.5c1.5.2 3-.6 3-2.4 0-2.4-2.6-5.5-5.6-5.5z"/>
       </symbol>
+
       <symbol id="i-tree" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
         <path d="M12 3l-5 7h3l-4 6h5v5h2v-5h5l-4-6h3z"/>
       </symbol>
+
       <symbol id="i-people" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-        <circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/>
-        <circle cx="17.5" cy="9" r="2.4"/><path d="M16.5 14.2c2.9 0 4.9 2.1 4.9 5"/>
+        <circle cx="9" cy="8" r="3.2"/>
+        <path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/>
+        <circle cx="17.5" cy="9" r="2.4"/>
+        <path d="M16.5 14.2c2.9 0 4.9 2.1 4.9 5"/>
       </symbol>
+
       <symbol id="i-flag" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-        <path d="M5 21V4"/><path d="M5 4h11l-2 4 2 4H5"/>
+        <path d="M5 21V4"/>
+        <path d="M5 4h11l-2 4 2 4H5"/>
       </symbol>
+
       <symbol id="i-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-        <path d="M12 21s7-5.6 7-11.2A7 7 0 0 0 5 9.8C5 15.4 12 21 12 21z"/><circle cx="12" cy="9.8" r="2.4"/>
+        <path d="M12 21s7-5.6 7-11.2A7 7 0 0 0 5 9.8C5 15.4 12 21 12 21z"/>
+        <circle cx="12" cy="9.8" r="2.4"/>
       </symbol>
+
       <symbol id="i-mail" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
-        <rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M3.5 7l8.5 6.5L20.5 7"/>
+        <rect x="3" y="5" width="18" height="14" rx="2.5"/>
+        <path d="M3.5 7l8.5 6.5L20.5 7"/>
       </symbol>
+
       <symbol id="i-instagram" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
-        <rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.3" cy="6.7" r=".9" fill="currentColor" stroke="none"/>
+        <rect x="3" y="3" width="18" height="18" rx="5"/>
+        <circle cx="12" cy="12" r="4.2"/>
+        <circle cx="17.3" cy="6.7" r=".9" fill="currentColor" stroke="none"/>
       </symbol>
+
       <symbol id="i-facebook" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
         <path d="M14 8.5h2.5V5H14a3.5 3.5 0 0 0-3.5 3.5V11H8v3.5h2.5V21H14v-6.5h2.3L17 11h-3V8.8c0-.2.1-.3.3-.3z"/>
       </symbol>
+
       <symbol id="i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
         <path d="M5 12h14M13 6l6 6-6 6"/>
       </symbol>
     </defs>
   </svg>
 
-<!-- NAVIGATIE -->
-<header class="sticky top-0 z-50 bg-sand/90 backdrop-blur border-b border-sand-dark">
-  <nav class="max-w-6xl mx-auto px-4 py-3">
+  <!-- NAVIGATIE -->
+  <header class="sticky top-0 z-50 bg-sand/90 backdrop-blur border-b border-sand-dark">
+    <nav class="max-w-6xl mx-auto px-4 py-3">
 
-    <!-- DESKTOP: ALLES OP ÉÉN RIJ -->
-    <div class="hidden lg:flex items-center justify-between gap-5">
+      <!-- DESKTOP -->
+      <div class="hidden lg:flex items-center justify-between gap-5">
 
-      <!-- LOGO + NAAM -->
-      <a href="#top" class="flex items-center gap-2 shrink-0">
-        <img src="logo.png" alt="Logo Social DogTrail"
-          class="h-10 w-10 rounded-full object-cover">
-
-        <span class="font-extrabold text-lg tracking-tight whitespace-nowrap">
-          Social DogTrail
-        </span>
-      </a>
-
-      <!-- NAVIGATIE -->
-      <ul class="flex items-center gap-5 xl:gap-7 text-sm font-semibold whitespace-nowrap">
-        <li><a href="#verhaal" class="hover:text-earth transition">Ons verhaal</a></li>
-        <li><a href="#evenement" class="hover:text-earth transition">Het evenement</a></li>
-        <li><a href="#partners" class="hover:text-earth transition">Partners</a></li>
-        <li><a href="#contact" class="hover:text-earth transition">Contact</a></li>
-      </ul>
-
-      <!-- CTA + UNIZO -->
-      <div class="flex items-center gap-3 shrink-0">
-        <a href="#inschrijven"
-          class="btn-shine rounded-full bg-ochre hover:bg-ochre-dark text-forest-dark font-bold text-sm px-4 py-2.5 transition whitespace-nowrap">
-          Hou me op de hoogte
-        </a>
-
-        <img src="unizo.png" alt="UNIZO logo"
-          class="h-8 w-auto object-contain">
-      </div>
-
-    </div>
-
-    <!-- TABLET EN SMARTPHONE -->
-    <div class="lg:hidden">
-
-      <!-- BOVENSTE RIJ -->
-      <div class="flex items-center justify-between gap-3">
-
-        <!-- LOGO + NAAM -->
         <a href="#top" class="flex items-center gap-2 shrink-0">
-          <img src="logo.png" alt="Logo Social DogTrail"
-            class="h-9 w-9 sm:h-11 sm:w-11 rounded-full object-cover">
-
-          <span class="font-extrabold text-sm sm:text-base tracking-tight whitespace-nowrap">
-            Social DogTrail
-          </span>
-        </a>
-<img src="unizo.png" alt="UNIZO logo"
-  class="h-6 sm:h-8 w-auto object-contain shrink-0">
-        <!-- CTA -->
-        <a href="#inschrijven"
-          class="btn-shine rounded-full bg-ochre hover:bg-ochre-dark text-forest-dark font-bold text-xs sm:text-sm px-3 sm:px-4 py-2 transition whitespace-nowrap">
-          Hou me op de hoogte
+          <img src="logo.png" alt="Logo Social DogTrail" class="h-10 w-10 rounded-full object-cover">
+          <span class="font-extrabold text-lg tracking-tight whitespace-nowrap">Social DogTrail</span>
         </a>
 
-      </div>
-
-      <!-- NAVIGATIE -->
-      <div class="mt-3 overflow-x-auto">
-        <ul class="flex items-center justify-center gap-5 text-xs sm:text-sm font-semibold whitespace-nowrap pb-1">
+        <ul class="flex items-center gap-5 xl:gap-7 text-sm font-semibold whitespace-nowrap">
           <li><a href="#verhaal" class="hover:text-earth transition">Ons verhaal</a></li>
           <li><a href="#evenement" class="hover:text-earth transition">Het evenement</a></li>
           <li><a href="#partners" class="hover:text-earth transition">Partners</a></li>
           <li><a href="#contact" class="hover:text-earth transition">Contact</a></li>
         </ul>
+
+        <a
+          href="https://shop.weeztix.com/6ca03e21-fa0d-11f1-8e27-d65b0659bc31"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn-shine rounded-full bg-ochre hover:bg-ochre-dark text-forest-dark font-extrabold text-sm px-6 py-3 transition whitespace-nowrap shadow-md"
+        >
+          KOOP TICKETS
+          <svg class="inline-block ml-1 h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path d="M5 12h14M13 6l6 6-6 6"/>
+          </svg>
+        </a>
       </div>
 
-    </div>
+      <!-- TABLET EN SMARTPHONE -->
+      <div class="lg:hidden">
 
-  </nav>
+        <div class="flex items-center justify-between gap-3">
 
-</header>
+          <a href="#top" class="flex items-center gap-2 shrink-0">
+            <img src="logo.png" alt="Logo Social DogTrail" class="h-9 w-9 sm:h-11 sm:w-11 rounded-full object-cover">
+            <span class="font-extrabold text-sm sm:text-base tracking-tight whitespace-nowrap">Social DogTrail</span>
+          </a>
 
-<!-- TICKET ANNOUNCEMENT -->
-<section class="relative overflow-hidden bg-forest-dark text-sand">
-  <div class="absolute inset-0 opacity-20 pointer-events-none"
-       style="background: radial-gradient(circle at 20% 50%, #E8A33D, transparent 40%), radial-gradient(circle at 85% 50%, #4A7A62, transparent 45%);">
-  </div>
+          <a
+            href="https://shop.weeztix.com/6ca03e21-fa0d-11f1-8e27-d65b0659bc31"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn-shine rounded-full bg-ochre hover:bg-ochre-dark text-forest-dark font-extrabold text-xs sm:text-sm px-4 sm:px-5 py-2.5 transition whitespace-nowrap shadow-md"
+          >
+            KOOP TICKETS
+            <svg class="inline-block ml-1 h-3 w-3" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path d="M5 12h14M13 6l6 6-6 6"/>
+            </svg>
+          </a>
 
-  <div class="relative max-w-6xl mx-auto px-5 py-12 md:py-16 text-center">
-    <h2 class="mt-5 text-3xl sm:text-5xl md:text-6xl font-extrabold tracking-tight">
-      TICKETS <span class="text-ochre">TE KOOP!</span>
-    </h2>
+        </div>
 
-    <p class="mt-4 text-sand/80 text-base sm:text-lg">
-      De eerste editie van Social DogTrail komt eraan.
-      Wees er snel bij en verzeker jouw plekje!
-    </p>
+        <div class="mt-3 overflow-x-auto">
+          <ul class="flex items-center justify-center gap-5 text-xs sm:text-sm font-semibold whitespace-nowrap pb-1">
+            <li><a href="#verhaal" class="hover:text-earth transition">Ons verhaal</a></li>
+            <li><a href="#evenement" class="hover:text-earth transition">Het evenement</a></li>
+            <li><a href="#partners" class="hover:text-earth transition">Partners</a></li>
+            <li><a href="#contact" class="hover:text-earth transition">Contact</a></li>
+          </ul>
+        </div>
 
-    <p class="mt-8 text-ochre font-extrabold uppercase tracking-widest text-sm">
-      De ticketverkoop start over
-    </p>
-
-    <!-- COUNTDOWN -->
-    <div id="ticket-countdown"
-         class="mt-5 flex justify-center gap-2 sm:gap-5">
-
-      <div class="bg-sand/10 border border-sand/15 rounded-2xl p-3 sm:p-5 min-w-0 w-20 sm:w-28">
-        <span id="ticket-days" class="block text-3xl sm:text-5xl font-extrabold text-ochre tabular-nums">00</span>
-        <span class="text-xs sm:text-sm text-sand/70">Dagen</span>
       </div>
+    </nav>
+  </header>
 
-      <div class="bg-sand/10 border border-sand/15 rounded-2xl p-3 sm:p-5 min-w-0 w-20 sm:w-28">
-        <span id="ticket-hours" class="block text-3xl sm:text-5xl font-extrabold text-ochre tabular-nums">00</span>
-        <span class="text-xs sm:text-sm text-sand/70">Uren</span>
-      </div>
-
-      <div class="bg-sand/10 border border-sand/15 rounded-2xl p-3 sm:p-5 min-w-0 w-20 sm:w-28">
-        <span id="ticket-minutes" class="block text-3xl sm:text-5xl font-extrabold text-ochre tabular-nums">00</span>
-        <span class="text-xs sm:text-sm text-sand/70">Minuten</span>
-      </div>
-
-      <div class="bg-sand/10 border border-sand/15 rounded-2xl p-3 sm:p-5 min-w-0 w-20 sm:w-28">
-        <span id="ticket-seconds" class="block text-3xl sm:text-5xl font-extrabold text-ochre tabular-nums">00</span>
-        <span class="text-xs sm:text-sm text-sand/70">Seconden</span>
-      </div>
-
-    </div>
-
-   <!-- DATUM TICKETVERKOOP -->
-<div class="mt-8">
-  <span class="inline-flex items-center gap-2 rounded-full border border-ochre/50 bg-ochre/10 px-4 py-2 text-ochre text-sm sm:text-base font-extrabold uppercase tracking-widest">
-    <span class="h-2 w-2 rounded-full bg-ochre animate-pulse"></span>
-    26 DECEMBER 2026 • 15:00 UUR
-  </span>
-</div>
-
-<!-- WAVE 1 BOODSCHAP -->
-<h3 class="mt-6 text-2xl sm:text-3xl md:text-4xl font-extrabold tracking-tight uppercase" style="color: #F07818;">
-  <span class="underline underline-offset-4">WAVE&nbsp;&nbsp;1</span> TELT MAAR 50 TICKETS!
-</h3>
-    <a href="https://shop.weeztix.com/6ca03e21-fa0d-11f1-8e27-d65b0659bc31"
-       target="_blank"
-       rel="noopener noreferrer"
-       class="btn-shine inline-flex items-center justify-center gap-3 mt-8 rounded-full bg-ochre hover:bg-ochre-dark text-forest-dark font-extrabold text-base sm:text-lg px-10 py-4 transition shadow-xl hover:-translate-y-1">
-
-      Tickets te koop
-      <svg class="h-5 w-5" fill="none" stroke="currentColor"
-           stroke-width="2" viewBox="0 0 24 24">
-        <path d="M5 12h14M13 6l6 6-6 6"/>
-      </svg>
-    </a>
-
-  </div>
-</section>
-
-<main id="top">
-
+  <main id="top">
 
     <!-- HERO -->
     <section class="topo relative overflow-hidden bg-forest text-sand">
 
-      <!-- Pad dat zichzelf tekent -->
       <svg class="absolute inset-0 w-full h-full opacity-25 pointer-events-none" viewBox="0 0 1200 600" preserveAspectRatio="none" aria-hidden="true">
-        <path class="trail-path" d="M-20 520 C 150 420, 260 560, 420 470 S 700 330, 820 420 S 1050 560, 1230 380" fill="none" stroke="#E8A33D" stroke-width="3" stroke-linecap="round" stroke-dasharray="1400" />
+        <path class="trail-path" d="M-20 520 C 150 420, 260 560, 420 470 S 700 330, 820 420 S 1050 560, 1230 380" fill="none" stroke="#E8A33D" stroke-width="3" stroke-linecap="round" stroke-dasharray="1400"/>
       </svg>
 
-      <!-- Pootafdrukken -->
-      <svg class="paw" style="left:6%;  top:74%; animation-delay:0s;"  aria-hidden="true"><use href="#i-paw"/></svg>
-      <svg class="paw" style="left:14%; top:62%; animation-delay:1s; transform:rotate(15deg)"  aria-hidden="true"><use href="#i-paw"/></svg>
-      <svg class="paw" style="left:23%; top:70%; animation-delay:2s;"  aria-hidden="true"><use href="#i-paw"/></svg>
-      <svg class="paw" style="left:32%; top:58%; animation-delay:3s; transform:rotate(-10deg)" aria-hidden="true"><use href="#i-paw"/></svg>
-      <svg class="paw" style="left:41%; top:66%; animation-delay:4s;"  aria-hidden="true"><use href="#i-paw"/></svg>
+      <svg class="paw" style="left:6%;top:74%;animation-delay:0s;" aria-hidden="true"><use href="#i-paw"/></svg>
+      <svg class="paw" style="left:14%;top:62%;animation-delay:1s;" aria-hidden="true"><use href="#i-paw"/></svg>
+      <svg class="paw" style="left:23%;top:70%;animation-delay:2s;" aria-hidden="true"><use href="#i-paw"/></svg>
+      <svg class="paw" style="left:32%;top:58%;animation-delay:3s;" aria-hidden="true"><use href="#i-paw"/></svg>
+      <svg class="paw" style="left:41%;top:66%;animation-delay:4s;" aria-hidden="true"><use href="#i-paw"/></svg>
 
-   <div class="relative max-w-6xl mx-auto px-4 py-12 sm:px-5 sm:py-20 md:py-24 grid grid-cols-1 md:grid-cols-2 xl:grid-cols-[0.75fr_1.25fr_0.8fr] gap-8 md:gap-10 items-center">
-                <!-- VIDEO LINKS -->
+      <div class="relative max-w-6xl mx-auto px-4 py-12 sm:px-5 sm:py-20 md:py-24 grid grid-cols-1 md:grid-cols-2 xl:grid-cols-[0.75fr_1.25fr_0.8fr] gap-8 md:gap-10 items-center">
+
         <div class="flex justify-center md:justify-start rise d3">
-         <div class="relative w-full max-w-[260px] sm:max-w-[300px] xl:max-w-[260px] overflow-hidden rounded-3xl shadow-2xl">
-            <video
-              autoplay
-              muted
-              loop
-              playsinline
-              preload="metadata"
-              class="block w-full aspect-[9/16] object-cover"
-            >
+          <div class="relative w-full max-w-[260px] sm:max-w-[300px] xl:max-w-[260px] overflow-hidden rounded-3xl shadow-2xl">
+            <video autoplay muted loop playsinline preload="metadata" class="block w-full aspect-[9/16] object-cover">
               <source src="informatietiktok.mp4" type="video/mp4">
               Je browser ondersteunt deze video niet.
             </video>
-
             <div class="absolute inset-0 bg-gradient-to-t from-forest-dark/50 via-transparent to-transparent pointer-events-none"></div>
-
             <div class="absolute bottom-4 left-4 right-4 text-sand pointer-events-none">
-              <p class="text-ochre font-bold uppercase tracking-widest text-xs">
-                Social DogTrail
-              </p>
+              <p class="text-ochre font-bold uppercase tracking-widest text-xs">Social DogTrail</p>
             </div>
           </div>
         </div>
 
-        <!-- TEKST RECHTS -->
         <div>
           <span class="rise d1 inline-flex items-center gap-2 rounded-full bg-ochre/20 border border-ochre/50 text-ochre px-4 py-1.5 text-sm font-semibold">
             <span class="h-2 w-2 rounded-full bg-ochre animate-pulse"></span>
             Eerste editie: 21 Februari 2027 • Gent
           </span>
 
-                            <h1 class="rise d2 mt-5 sm:mt-6 text-3xl sm:text-5xl lg:text-5xl font-extrabold leading-tight tracking-tight">
+          <h1 class="rise d2 mt-5 sm:mt-6 text-3xl sm:text-5xl lg:text-5xl font-extrabold leading-tight tracking-tight">
             Samen het bos in.<br>
             <span class="text-ochre">Op vier poten en twee benen.</span>
           </h1>
 
-                    <p class="rise d3 mt-6 text-base sm:text-lg text-sand/85 max-w-xl">
+          <p class="rise d3 mt-6 text-base sm:text-lg text-sand/85 max-w-xl">
             Social DogTrail organiseert een sociale, niet-competitieve trailrun en hondenwandeling in Gent voor honden en hun baasjes. Geniet samen van natuur, beweging, modder en kwispelende staarten, zonder tijdsdruk of competitie.
           </p>
 
-          <!-- INSCHRIJFFORMULIER -->
           <div class="rise d4">
             <form class="signup mt-8 flex flex-col sm:flex-row gap-3 max-w-xl" novalidate>
               <label for="email-hero" class="sr-only">E-mailadres</label>
-
-              <input
-                id="email-hero"
-                type="email"
-                required
-                placeholder="jouw@emailadres.be"
-                class="flex-1 rounded-full px-6 py-4 text-forest-dark placeholder-forest/50 focus:outline-none focus:ring-4 focus:ring-ochre/60 transition"
-              >
-
-              <button
-                type="submit"
-                class="btn-shine rounded-full bg-ochre hover:bg-ochre-dark text-forest-dark font-extrabold px-8 py-4 transition shadow-lg hover:-translate-y-0.5"
-              >
+              <input id="email-hero" type="email" required placeholder="jouw@emailadres.be" class="flex-1 rounded-full px-6 py-4 text-forest-dark placeholder-forest/50 focus:outline-none focus:ring-4 focus:ring-ochre/60 transition">
+              <button type="submit" class="btn-shine rounded-full bg-ochre hover:bg-ochre-dark text-forest-dark font-extrabold px-8 py-4 transition shadow-lg hover:-translate-y-0.5">
                 Verwittig mij
               </button>
             </form>
-
             <p class="form-msg mt-3 text-sm min-h-[1.25rem]" aria-live="polite"></p>
-
-            <p class="text-xs text-sand/60">
-              Geen spam. Enkel een mail zodra de inschrijvingen openen.
-            </p>
+            <p class="text-xs text-sand/60">Geen spam. Enkel een mail zodra de inschrijvingen openen.</p>
           </div>
         </div>
-      
-              <!-- GROOT LOGO MET PULSERENDE RINGEN -->
+
         <div class="flex justify-center rise d3 md:col-span-2 xl:col-span-1">
           <div class="relative">
-
-            <!-- PULSERENDE RINGEN -->
             <span class="ring absolute inset-0 rounded-full border-2 border-ochre"></span>
             <span class="ring r2 absolute inset-0 rounded-full border-2 border-ochre"></span>
-
-            <!-- GLOW -->
             <div class="absolute -inset-4 rounded-full bg-ochre/20 blur-2xl"></div>
-
-            <!-- ZWEVEND LOGO -->
-            <img
-              src="logo.png"
-             alt="Social DogTrail logo voor het sportieve honden evenement in Gent"
-             class="float relative h-48 w-48 sm:h-56 sm:w-56 xl:h-64 xl:w-64 rounded-full object-cover border-8 border-sand shadow-2xl"
-            >
-
+            <img src="logo.png" alt="Social DogTrail logo voor het sportieve honden evenement in Gent" class="float relative h-48 w-48 sm:h-56 sm:w-56 xl:h-64 xl:w-64 rounded-full object-cover border-8 border-sand shadow-2xl">
           </div>
         </div>
+
+      </div>
     </section>
-<!-- ONS VERHAAL -->
-<section id="verhaal" class="max-w-6xl mx-auto px-5 py-20 grid md:grid-cols-2 gap-12 items-center">
-  <!-- TEKST LINKS -->
-  <div class="reveal from-left">
-    <p class="text-earth font-bold uppercase tracking-widest text-sm">
-      Ons verhaal
-    </p>
 
-        <h2 class="mt-3 text-3xl md:text-4xl font-extrabold leading-tight">
-      Een sportief evenement voor hondenliefhebbers in Gent
-    </h2>
+    <!-- ONS VERHAAL -->
+    <section id="verhaal" class="max-w-6xl mx-auto px-5 py-20 grid md:grid-cols-2 gap-12 items-center">
 
-    <svg class="mt-5 h-10 w-10 text-ochre" aria-hidden="true">
-      <use href="#i-paw"/>
-    </svg>
+      <div class="reveal from-left">
+        <p class="text-earth font-bold uppercase tracking-widest text-sm">Ons verhaal</p>
+        <h2 class="mt-3 text-3xl md:text-4xl font-extrabold leading-tight">Een sportief evenement voor hondenliefhebbers in Gent</h2>
+        <svg class="mt-5 h-10 w-10 text-ochre" aria-hidden="true"><use href="#i-paw"/></svg>
 
-    <div class="mt-7 space-y-5 text-base md:text-lg leading-relaxed text-forest-dark/85">
-           <p>
-        Wij zijn een groep studenten met een gedeelde passie voor honden, natuur en beweging. Tijdens onze wandel- en looprondes merkten we hoe bijzonder het is om samen met je hond actief te zijn. Daarom willen we in Gent een uniek evenement organiseren waar honden en hun baasjes samen kunnen genieten van sport en natuur.
-      </p>
+        <div class="mt-7 space-y-5 text-base md:text-lg leading-relaxed text-forest-dark/85">
+          <p>Wij zijn een groep studenten met een gedeelde passie voor honden, natuur en beweging. Tijdens onze wandel- en looprondes merkten we hoe bijzonder het is om samen met je hond actief te zijn. Daarom willen we in Gent een uniek evenement organiseren waar honden en hun baasjes samen kunnen genieten van sport en natuur.</p>
 
-            <p>
-        Social DogTrail is een sociale trailrun en hondenwandeling waar de hond centraal staat. Je ontdekt samen met andere hondenliefhebbers mooie paden, geniet van de buitenlucht en beweegt op je eigen tempo. Geen wedstrijd of tijdsdruk, maar een gezellige sportieve ervaring voor mens en hond.
-      </p>
+          <p>Social DogTrail is een sociale trailrun en hondenwandeling waar de hond centraal staat. Je ontdekt samen met andere hondenliefhebbers mooie paden, geniet van de buitenlucht en beweegt op je eigen tempo. Geen wedstrijd of tijdsdruk, maar een gezellige sportieve ervaring voor mens en hond.</p>
 
-      <p class="font-bold text-forest">
-        Beweging, buitenlucht en verbinding. Meer hebben we niet nodig.
-      </p>      
-<a
-  href="https://gofund.me/152322269"
-  target="_blank"
-  rel="noopener noreferrer"
-  class="btn-shine inline-flex items-center justify-center mt-6 rounded-full bg-forest hover:bg-forest-dark text-sand font-extrabold px-8 py-4 transition shadow-lg"
->
-  Steun ons
-  <svg class="ml-2 h-5 w-5"><use href="#i-arrow"/></svg>
-</a>
+          <p class="font-bold text-forest">Beweging, buitenlucht en verbinding. Meer hebben we niet nodig.</p>
 
-    </div>
-  </div>
+          <a href="https://gofund.me/152322269" target="_blank" rel="noopener noreferrer" class="btn-shine inline-flex items-center justify-center mt-6 rounded-full bg-forest hover:bg-forest-dark text-sand font-extrabold px-8 py-4 transition shadow-lg">
+            Steun ons
+            <svg class="ml-2 h-5 w-5"><use href="#i-arrow"/></svg>
+          </a>
+        </div>
+      </div>
 
-  <!-- FOTO RECHTS -->
-  <div class="reveal from-right">
-    <img
-      src="team-social-dogtrail.jpg.jpg"
-     alt="Organisatoren van Social DogTrail, het sportieve evenement voor honden en baasjes in Gent"
-      class="w-full h-[420px] md:h-[520px] rounded-3xl shadow-xl object-cover object-center"
-      loading="lazy"
-    >
+      <div class="reveal from-right">
+        <img src="team-social-dogtrail.jpg.jpg" alt="Organisatoren van Social DogTrail, het sportieve evenement voor honden en baasjes in Gent" class="w-full h-[420px] md:h-[520px] rounded-3xl shadow-xl object-cover object-center" loading="lazy">
       </div>
     </section>
 
     <!-- HET EVENEMENT -->
-   
-<section id="evenement" class="event-background text-sand">
+    <section id="evenement" class="event-background text-sand">
       <div class="max-w-6xl mx-auto px-5 py-20">
+
         <div class="max-w-2xl reveal">
           <p class="text-ochre font-bold uppercase tracking-widest text-sm">Het evenement</p>
-                   <h2 class="mt-3 text-3xl md:text-4xl font-extrabold leading-tight">Trailrun en hondenwandeling in Gent</h2>
-                   <p class="mt-4 text-lg text-sand/85">Ontdek een sportieve hondenwandeling en trailrun in Gent. Tijdens Social DogTrail loop of wandel je samen met je hond op je eigen tempo door de natuur. Geen wedstrijd, maar een gezellige activiteit voor honden en hun baasjes.</p>
+          <h2 class="mt-3 text-3xl md:text-4xl font-extrabold leading-tight">Trailrun en hondenwandeling in Gent</h2>
+          <p class="mt-4 text-lg text-sand/85">Ontdek een sportieve hondenwandeling en trailrun in Gent. Tijdens Social DogTrail loop of wandel je samen met je hond op je eigen tempo door de natuur. Geen wedstrijd, maar een gezellige activiteit voor honden en hun baasjes.</p>
         </div>
 
         <div class="mt-12 grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+
           <article class="reveal card-lift icon-wag rounded-2xl bg-forest-light/40 border border-sand/10 hover:border-ochre/60 p-6">
             <span class="inline-flex h-12 w-12 items-center justify-center rounded-xl bg-ochre/15 text-ochre"><svg class="h-7 w-7"><use href="#i-tree"/></svg></span>
             <h3 class="mt-4 font-bold text-lg">Natuurlijk parcours</h3>
             <p class="mt-2 text-sand/80 text-sm">Boswegen, zandpaden en groene stukken in de Blaarmeersen te Gent, geschikt voor beginners en gevorderden.</p>
           </article>
+
           <article class="reveal card-lift icon-wag rounded-2xl bg-forest-light/40 border border-sand/10 hover:border-ochre/60 p-6" style="transition-delay:.1s">
             <span class="inline-flex h-12 w-12 items-center justify-center rounded-xl bg-ochre/15 text-ochre"><svg class="h-7 w-7"><use href="#i-paw"/></svg></span>
             <h3 class="mt-4 font-bold text-lg">Voor elke hond</h3>
             <p class="mt-2 text-sand/80 text-sm">Grote en kleine viervoeters zijn welkom. Je kiest zelf het tempo dat bij jullie past.</p>
           </article>
+
           <article class="reveal card-lift icon-wag rounded-2xl bg-forest-light/40 border border-sand/10 hover:border-ochre/60 p-6" style="transition-delay:.2s">
             <span class="inline-flex h-12 w-12 items-center justify-center rounded-xl bg-ochre/15 text-ochre"><svg class="h-7 w-7"><use href="#i-people"/></svg></span>
             <h3 class="mt-4 font-bold text-lg">Sociale sfeer</h3>
             <p class="mt-2 text-sand/80 text-sm">Geen klassement, wel ontmoetingen. Een evenement om nieuwe mensen en honden te leren kennen.</p>
           </article>
+
           <article class="reveal card-lift icon-wag rounded-2xl bg-forest-light/40 border border-sand/10 hover:border-ochre/60 p-6" style="transition-delay:.3s">
             <span class="inline-flex h-12 w-12 items-center justify-center rounded-xl bg-ochre/15 text-ochre"><svg class="h-7 w-7"><use href="#i-flag"/></svg></span>
             <h3 class="mt-4 font-bold text-lg">Fijne afsluiter</h3>
             <p class="mt-2 text-sand/80 text-sm">Na de trail is er tijd om na te praten en bij te komen met een evenementendorpje met foodtrucks en drankenstandjes. Je ontvangt ook nog eens een hondengoodiebag.</p>
           </article>
+
         </div>
 
         <div class="reveal mt-12 rounded-2xl bg-ochre text-forest-dark p-6 md:p-8 flex flex-col md:flex-row md:items-center gap-4 justify-between">
           <div class="flex items-start gap-4">
             <svg class="h-9 w-9 shrink-0 mt-0.5"><use href="#i-pin"/></svg>
             <div>
-                           <p class="font-extrabold text-xl">Social DogTrail in Gent</p>
+              <p class="font-extrabold text-xl">Social DogTrail in Gent</p>
               <p class="mt-1 text-forest-dark/80">Ontdek ons sportieve evenement voor honden en baasjes in Gent. De eerste editie vindt plaats op 21 februari 2027. Schrijf je in op de interesselijst en ontvang als eerste alle praktische informatie.</p>
             </div>
           </div>
           <a href="#inschrijven" class="btn-shine shrink-0 rounded-full bg-forest text-sand font-bold px-6 py-3 hover:bg-forest-dark transition text-center">Houd me op de hoogte</a>
         </div>
+
       </div>
     </section>
-       <!-- FAQ -->
+
+    <!-- FAQ -->
     <section id="faq" class="max-w-6xl mx-auto px-5 py-20">
       <div class="max-w-3xl mx-auto reveal">
-        
-
-        <h2 class="mt-3 text-3xl md:text-4xl font-extrabold text-center">
-                    Veelgestelde vragen
-        </h2>
+        <h2 class="mt-3 text-3xl md:text-4xl font-extrabold text-center">Veelgestelde vragen</h2>
 
         <div class="mt-10 space-y-6">
 
           <article class="rounded-2xl bg-white border border-sand-dark p-6">
-            <h3 class="font-bold text-lg">
-              Wat is Social DogTrail?
-            </h3>
-            <p class="mt-2 text-forest-dark/80 leading-relaxed">
-              Social DogTrail is een sociale, niet-competitieve trailrun en hondenwandeling in Gent. Je beleeft samen met je hond een sportieve dag in de natuur, zonder tijdsdruk of wedstrijd.
-            </p>
+            <h3 class="font-bold text-lg">Wat is Social DogTrail?</h3>
+            <p class="mt-2 text-forest-dark/80 leading-relaxed">Social DogTrail is een sociale, niet-competitieve trailrun en hondenwandeling in Gent. Je beleeft samen met je hond een sportieve dag in de natuur, zonder tijdsdruk of wedstrijd.</p>
           </article>
 
           <article class="rounded-2xl bg-white border border-sand-dark p-6">
-            <h3 class="font-bold text-lg">
-              Mag ik wandelen in plaats van lopen?
-            </h3>
-            <p class="mt-2 text-forest-dark/80 leading-relaxed">
-              Zeker! Bij Social DogTrail kies je zelf of je loopt, jogt of wandelt. Het belangrijkste is dat jij en je hond samen genieten van de activiteit.
-            </p>
+            <h3 class="font-bold text-lg">Mag ik wandelen in plaats van lopen?</h3>
+            <p class="mt-2 text-forest-dark/80 leading-relaxed">Zeker! Bij Social DogTrail kies je zelf of je loopt, jogt of wandelt. Het belangrijkste is dat jij en je hond samen genieten van de activiteit.</p>
           </article>
 
           <article class="rounded-2xl bg-white border border-sand-dark p-6">
-            <h3 class="font-bold text-lg">
-              Is Social DogTrail een wedstrijd?
-            </h3>
-            <p class="mt-2 text-forest-dark/80 leading-relaxed">
-              Nee, Social DogTrail is geen wedstrijd. Er is geen klassement of tijdsdruk. Het evenement draait om beweging, natuur, honden en het ontmoeten van andere hondenliefhebbers.
-            </p>
+            <h3 class="font-bold text-lg">Is Social DogTrail een wedstrijd?</h3>
+            <p class="mt-2 text-forest-dark/80 leading-relaxed">Nee, Social DogTrail is geen wedstrijd. Er is geen klassement of tijdsdruk. Het evenement draait om beweging, natuur, honden en het ontmoeten van andere hondenliefhebbers.</p>
           </article>
 
           <article class="rounded-2xl bg-white border border-sand-dark p-6">
-            <h3 class="font-bold text-lg">
-              Waar vindt Social DogTrail plaats?
-            </h3>
-            <p class="mt-2 text-forest-dark/80 leading-relaxed">
-              Social DogTrail vindt plaats in Gent, in de omgeving van de Blaarmeersen. De eerste editie staat gepland op 21 februari 2027.
-            </p>
+            <h3 class="font-bold text-lg">Waar vindt Social DogTrail plaats?</h3>
+            <p class="mt-2 text-forest-dark/80 leading-relaxed">Social DogTrail vindt plaats in Gent, in de omgeving van de Blaarmeersen. De eerste editie staat gepland op 21 februari 2027.</p>
           </article>
 
           <article class="rounded-2xl bg-white border border-sand-dark p-6">
-            <h3 class="font-bold text-lg">
-              Wanneer kan ik mij inschrijven?
-            </h3>
-            <p class="mt-2 text-forest-dark/80 leading-relaxed">
-              De inschrijvingen voor de eerste editie openen binnenkort. Laat je e-mailadres achter via onze website en ontvang een bericht zodra je kan inschrijven.
-            </p>
+            <h3 class="font-bold text-lg">Wanneer kan ik mij inschrijven?</h3>
+            <p class="mt-2 text-forest-dark/80 leading-relaxed">De inschrijvingen voor de eerste editie openen binnenkort. Laat je e-mailadres achter via onze website en ontvang een bericht zodra je kan inschrijven.</p>
           </article>
 
         </div>
       </div>
-    </section>  
-<!-- INSCHRIJVEN -->
-<section id="inschrijven" class="max-w-6xl mx-auto px-5 py-20 grid md:grid-cols-2 gap-12 items-center">
+    </section>
 
-  <!-- FOTO LINKS -->
-  <div class="reveal from-left">
-    <img
-      src="WhatsApp%20Image%202026-11-11%20at%2015.35.37.jpeg"
-      alt="Honden en baasjes tijdens een sportieve wandeling in de natuur"
-      class="w-full h-[350px] md:h-[480px] rounded-3xl shadow-xl object-cover object-center"
-      loading="lazy"
-    >
-  </div>
+    <!-- INSCHRIJVEN -->
+    <section id="inschrijven" class="max-w-6xl mx-auto px-5 py-20 grid md:grid-cols-2 gap-12 items-center">
 
-  <!-- TEKST EN FORMULIER RECHTS -->
-  <div class="reveal from-right text-center md:text-left">
+      <div class="reveal from-left">
+        <img src="WhatsApp%20Image%202026-11-11%20at%2015.35.37.jpeg" alt="Honden en baasjes tijdens een sportieve wandeling in de natuur" class="w-full h-[350px] md:h-[480px] rounded-3xl shadow-xl object-cover object-center" loading="lazy">
+      </div>
 
-    <h2 class="text-3xl md:text-4xl font-extrabold">
-      Als eerste op de startlijn!
-    </h2>
+      <div class="reveal from-right text-center md:text-left">
+        <h2 class="text-3xl md:text-4xl font-extrabold">Als eerste op de startlijn!</h2>
+        <p class="mt-5 text-lg text-forest-dark/80 leading-relaxed">Laat je e-mailadres achter en we sturen je een bericht zodra de inschrijvingen openen voor de eerste editie in februari 2027.</p>
 
-    <p class="mt-5 text-lg text-forest-dark/80 leading-relaxed">
-      Laat je e-mailadres achter en we sturen je een bericht zodra de inschrijvingen openen voor de eerste editie in februari 2027.
-    </p>
+        <form class="signup mt-8 flex flex-col gap-3" novalidate>
+          <label for="email-cta" class="sr-only">E-mailadres</label>
+          <input id="email-cta" type="email" required placeholder="jouw@emailadres.be" class="w-full rounded-full px-6 py-4 bg-white border border-sand-dark focus:outline-none focus:ring-4 focus:ring-ochre/60 transition">
+          <button type="submit" class="btn-shine rounded-full bg-forest hover:bg-forest-dark text-sand font-extrabold px-8 py-4 transition hover:-translate-y-0.5">Schrijf me in op de lijst</button>
+        </form>
 
-    <form class="signup mt-8 flex flex-col gap-3" novalidate>
-      <label for="email-cta" class="sr-only">E-mailadres</label>
+        <p class="form-msg mt-3 text-sm min-h-[1.25rem]" aria-live="polite"></p>
+      </div>
+    </section>
 
-      <input
-        id="email-cta"
-        type="email"
-        required
-        placeholder="jouw@emailadres.be"
-        class="w-full rounded-full px-6 py-4 bg-white border border-sand-dark focus:outline-none focus:ring-4 focus:ring-ochre/60 transition"
-      >
-
-      <button
-        type="submit"
-        class="btn-shine rounded-full bg-forest hover:bg-forest-dark text-sand font-extrabold px-8 py-4 transition hover:-translate-y-0.5"
-      >
-        Schrijf me in op de lijst
-      </button>
-    </form>
-
-    <p class="form-msg mt-3 text-sm min-h-[1.25rem]" aria-live="polite"></p>
-
-  </div>
-
-</section>
-
-    <!-- PARTNERS & SPONSOREN -->
+    <!-- PARTNERS -->
     <section id="partners" class="bg-sand-dark">
       <div class="max-w-6xl mx-auto px-5 py-20">
+
         <div class="text-center max-w-2xl mx-auto reveal">
           <p class="text-earth font-bold uppercase tracking-widest text-sm">Partners & sponsoren</p>
           <h2 class="mt-3 text-3xl md:text-4xl font-extrabold">Samen maken we het mogelijk</h2>
           <p class="mt-4 text-forest-dark/80">Ben je een lokale ondernemer, dierenwinkel, sportmerk of organisatie met hart voor honden en natuur? We horen graag van je.</p>
         </div>
-        <!-- Vervang de vakken door <img src="partner.png" alt="Naam partner"> zodra partners bekend zijn -->
-        <div class="mt-12 grid grid-cols-2 md:grid-cols-4 gap-5">
-      <div class="reveal card-lift h-28 rounded-2xl bg-white border border-sand-dark flex items-center justify-center p-4">
-  <img src="KUMO.png" alt="KUMO - The Dog Care Routine" class="max-h-full max-w-full object-contain">
-</div>
 
-<div class="reveal card-lift h-28 rounded-2xl bg-white border border-sand-dark flex items-center justify-center p-4" style="transition-delay:.1s">
-  <img src="pawtique.png" alt="Pawtique logo" class="max-h-full max-w-full object-contain">
-</div>
+        <div class="mt-12 grid grid-cols-2 md:grid-cols-4 gap-5">
+
+          <div class="reveal card-lift h-28 rounded-2xl bg-white border border-sand-dark flex items-center justify-center p-4">
+            <img src="KUMO.png" alt="KUMO - The Dog Care Routine" class="max-h-full max-w-full object-contain">
+          </div>
+
+          <div class="reveal card-lift h-28 rounded-2xl bg-white border border-sand-dark flex items-center justify-center p-4" style="transition-delay:.1s">
+            <img src="pawtique.png" alt="Pawtique logo" class="max-h-full max-w-full object-contain">
+          </div>
+
           <div class="reveal card-lift h-28 rounded-2xl border-2 border-dashed border-forest/30 hover:border-earth flex items-center justify-center text-forest/50 font-semibold text-sm" style="transition-delay:.2s">Jouw logo hier</div>
+
           <div class="reveal card-lift h-28 rounded-2xl border-2 border-dashed border-forest/30 hover:border-earth flex items-center justify-center text-forest/50 font-semibold text-sm" style="transition-delay:.3s">Jouw logo hier</div>
+
         </div>
+
         <div class="mt-10 text-center reveal">
           <a href="mailto:contact@socialdogtrail.be?subject=Partnership%20Social%20DogTrail" class="btn-shine inline-flex items-center gap-2 rounded-full bg-earth hover:opacity-90 text-white font-bold px-8 py-3 transition">
-            Word partner <svg class="h-5 w-5"><use href="#i-arrow"/></svg>
+            Word partner
+            <svg class="h-5 w-5"><use href="#i-arrow"/></svg>
           </a>
         </div>
+
       </div>
     </section>
 
-    <!-- CONTACT / SOCIALS -->
+    <!-- CONTACT -->
     <section id="contact" class="max-w-6xl mx-auto px-5 py-20 grid md:grid-cols-2 gap-12 items-center">
+
       <div class="reveal from-left">
         <p class="text-earth font-bold uppercase tracking-widest text-sm">Contact</p>
         <h2 class="mt-3 text-3xl md:text-4xl font-extrabold">Vragen of ideeën?</h2>
         <p class="mt-4 text-lg text-forest-dark/80">Stuur ons gerust een bericht of volg ons op sociale media voor nieuws achter de schermen.</p>
       </div>
+
       <div class="space-y-4 reveal from-right">
+
         <a href="mailto:contact@socialdogtrail.be" class="card-lift group flex items-center gap-4 rounded-2xl bg-white p-5 border border-sand-dark hover:border-ochre">
           <span class="flex h-12 w-12 items-center justify-center rounded-full bg-forest text-sand group-hover:bg-ochre group-hover:text-forest-dark transition"><svg class="h-6 w-6"><use href="#i-mail"/></svg></span>
           <span><span class="block font-bold">E-mail</span><span class="text-forest-dark/70 text-sm">contact@socialdogtrail.be</span></span>
         </a>
-       <a href="https://www.instagram.com/socialdogtrail/" target="_blank" rel="noopener noreferrer" class="card-lift group flex items-center gap-4 rounded-2xl bg-white p-5 border border-sand-dark hover:border-ochre">
+
+        <a href="https://www.instagram.com/socialdogtrail/" target="_blank" rel="noopener noreferrer" class="card-lift group flex items-center gap-4 rounded-2xl bg-white p-5 border border-sand-dark hover:border-ochre">
           <span class="flex h-12 w-12 items-center justify-center rounded-full bg-forest text-sand group-hover:bg-ochre group-hover:text-forest-dark transition"><svg class="h-6 w-6"><use href="#i-instagram"/></svg></span>
           <span><span class="block font-bold">Instagram</span><span class="text-forest-dark/70 text-sm">@socialdogtrail</span></span>
         </a>
-       <a href="https://www.facebook.com/profile.php?id=61595164859101" target="_blank" rel="noopener noreferrer" class="card-lift group flex items-center gap-4 rounded-2xl bg-white p-5 border border-sand-dark hover:border-ochre">
+
+        <a href="https://www.facebook.com/profile.php?id=61595164859101" target="_blank" rel="noopener noreferrer" class="card-lift group flex items-center gap-4 rounded-2xl bg-white p-5 border border-sand-dark hover:border-ochre">
           <span class="flex h-12 w-12 items-center justify-center rounded-full bg-forest text-sand group-hover:bg-ochre group-hover:text-forest-dark transition"><svg class="h-6 w-6"><use href="#i-facebook"/></svg></span>
           <span><span class="block font-bold">Facebook</span><span class="text-forest-dark/70 text-sm">Social DogTrail</span></span>
         </a>
+
         <a href="https://www.tiktok.com/@social.dogtrail" target="_blank" rel="noopener noreferrer" class="card-lift group flex items-center gap-4 rounded-2xl bg-white p-5 border border-sand-dark hover:border-ochre">
-  <span class="flex h-12 w-12 items-center justify-center rounded-full bg-forest text-sand group-hover:bg-ochre group-hover:text-forest-dark transition">
-    <svg class="h-6 w-6" fill="currentColor" viewBox="0 0 24 24">
-      <path d="M19.6 7.2a5.4 5.4 0 0 1-3.3-1.1v7.4a6.3 6.3 0 1 1-5.4-6.2v3.4a3 3 0 1 0 2 2.8V2.5h3.4c.2 2.1 1.6 3.8 3.6 4.2v.5z"/>
-    </svg>
-  </span>
-  <span>
-    <span class="block font-bold">TikTok</span>
-    <span class="text-forest-dark/70 text-sm">@social.dogtrail</span>
-  </span>
-</a>
+          <span class="flex h-12 w-12 items-center justify-center rounded-full bg-forest text-sand group-hover:bg-ochre group-hover:text-forest-dark transition">
+            <svg class="h-6 w-6" fill="currentColor" viewBox="0 0 24 24">
+              <path d="M19.6 7.2a5.4 5.4 0 0 1-3.3-1.1v7.4a6.3 6.3 0 1 1-5.4-6.2v3.4a3 3 0 1 0 2 2.8V2.5h3.4c.2 2.1 1.6 3.8 3.6 4.2v.5z"/>
+            </svg>
+          </span>
+          <span>
+            <span class="block font-bold">TikTok</span>
+            <span class="text-forest-dark/70 text-sm">@social.dogtrail</span>
+          </span>
+        </a>
+
       </div>
     </section>
 
@@ -699,7 +588,10 @@
         <img src="logo.png" alt="" class="h-10 w-10 rounded-full object-cover">
         <p>&copy; <span id="year">2026</span> Social DogTrail. Alle rechten voorbehouden.</p>
       </div>
-      <p class="inline-flex items-center gap-2 font-semibold text-ochre"><span class="h-2 w-2 rounded-full bg-ochre animate-pulse"></span>Coming soon</p>
+      <p class="inline-flex items-center gap-2 font-semibold text-ochre">
+        <span class="h-2 w-2 rounded-full bg-ochre animate-pulse"></span>
+        Coming soon
+      </p>
     </div>
   </footer>
 
@@ -715,29 +607,10 @@
         }
       });
     }, { threshold: 0.15 });
+
     document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
 
-    /* Cijfers laten optellen */
-    const countObserver = new IntersectionObserver((entries) => {
-      entries.forEach(entry => {
-        if (!entry.isIntersecting) return;
-        const el = entry.target;
-        const target = parseInt(el.dataset.to, 10);
-        const duration = 1400;
-        const start = performance.now();
-        function tick(now) {
-          const progress = Math.min((now - start) / duration, 1);
-          const eased = 1 - Math.pow(1 - progress, 3);
-          el.textContent = Math.round(target * eased);
-          if (progress < 1) requestAnimationFrame(tick);
-        }
-        requestAnimationFrame(tick);
-        countObserver.unobserve(el);
-      });
-    }, { threshold: 0.6 });
-    document.querySelectorAll('.count').forEach(el => countObserver.observe(el));
-
-        /* Inschrijfformulieren (hero + onderaan) */
+    /* Inschrijfformulieren (hero + onderaan) */
     document.querySelectorAll('form.signup').forEach(function (form) {
       form.addEventListener('submit', async function (e) {
         e.preventDefault();
@@ -763,9 +636,7 @@
             body: JSON.stringify({ email: email })
           });
 
-          if (!response.ok) {
-            throw new Error('Verzenden mislukt');
-          }
+          if (!response.ok) throw new Error('Verzenden mislukt');
 
           msg.textContent = 'Top! Je staat op de lijst. We laten snel van ons horen.';
           msg.className = 'form-msg mt-3 text-sm min-h-[1.25rem] text-ochre font-semibold';
@@ -777,43 +648,7 @@
         }
       });
     });
-    
-/* COUNTDOWN TICKETVERKOOP SOCIAL DOGTRAIL */
-
-const ticketTarget = new Date('2026-12-26T15:00:00+01:00').getTime();
-
-function updateTicketCountdown() {
-  const now = new Date().getTime();
-  const distance = ticketTarget - now;
-
-  if (distance <= 0) {
-    document.getElementById('ticket-days').textContent = '00';
-    document.getElementById('ticket-hours').textContent = '00';
-    document.getElementById('ticket-minutes').textContent = '00';
-    document.getElementById('ticket-seconds').textContent = '00';
-
-    const label = document.querySelector('#ticket-countdown')
-      .previousElementSibling;
-
-    label.textContent = 'DE TICKETVERKOOP IS GEOPEND!';
-
-    return;
-  }
-
-  const days = Math.floor(distance / (1000 * 60 * 60 * 24));
-  const hours = Math.floor((distance / (1000 * 60 * 60)) % 24);
-  const minutes = Math.floor((distance / (1000 * 60)) % 60);
-  const seconds = Math.floor((distance / 1000) % 60);
-
-  document.getElementById('ticket-days').textContent = String(days).padStart(2, '0');
-  document.getElementById('ticket-hours').textContent = String(hours).padStart(2, '0');
-  document.getElementById('ticket-minutes').textContent = String(minutes).padStart(2, '0');
-  document.getElementById('ticket-seconds').textContent = String(seconds).padStart(2, '0');
-}
-
-updateTicketCountdown();
-setInterval(updateTicketCountdown, 1000);
-
   </script>
+
 </body>
 </html>
